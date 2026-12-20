@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="Username" placeholder="Enter Your Name">
+    <p id="result"></p>
+    <button onclick="Savedata()">Save Data</button>
+    <button onclick="Showdata()">Show Data</button>
+    <script>
+    function Savedata(){
+        let name=document.getElementById("Username").value
+        localStorage.setItem("Student Name",name)
+        alert("Name Saved")
+    }
+    function Showdata(){
+        let name=localStorage.getItem("Student Name")
+        document.getElementById("result").textContent="Saved Name" + (name||"No name saved")
+    }
+    </script>
+</body>
+</html>
